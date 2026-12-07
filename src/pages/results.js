@@ -2,7 +2,13 @@ import { results } from '../data/results.js';
 import { copyText, escapeHtml, safeHref } from '../utils/dom.js';
 import { icons } from '../utils/icons.js';
 
-const CATEGORIES = ['All', 'Vision & Multimodal', 'Transfer Learning', 'Embedded Systems'];
+const CATEGORIES = [
+  'All',
+  'Vision & Multimodal',
+  'Transfer Learning',
+  'Embedded Systems',
+  'Web Apps',
+];
 
 function renderCodePanel({ title, badge, content, variant, copyKey }) {
   return `
@@ -46,7 +52,7 @@ export function renderResultsPage(container, queryParams = new URLSearchParams()
         <div>
           <h1 class="page-title">Code / Results</h1>
           <p class="page-lead">
-            Project architectures, evaluation scopes, and technical highlights across vision-language models and embedded systems.
+            Project architectures, evaluation scopes, and technical highlights across vision-language models, web applications, and embedded systems.
           </p>
         </div>
 

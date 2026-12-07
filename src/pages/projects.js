@@ -4,7 +4,11 @@ import { escapeHtml, safeHref } from '../utils/dom.js';
 import { syncGitHubProjects } from '../utils/github.js';
 import { icons } from '../utils/icons.js';
 
-const CATEGORIES = ['All', 'AI & Vision', 'NLP / Text', 'Data & Scraping'];
+const CATEGORIES = ['All', 'AI & Vision', 'NLP / Text', 'Data & Scraping', 'Web Apps'];
+
+function isExternalUrl(url) {
+  return typeof url === 'string' && /^https?:\/\//i.test(url);
+}
 
 export function renderProjectsPage(container, queryParams = new URLSearchParams()) {
   const initialCategory = queryParams.get('category');
@@ -28,7 +32,7 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
           <div>
             <h1 class="page-title">GitHub Projects</h1>
             <p class="page-lead">
-              Repositories from <a href="${safeHref(`https://github.com/${profile.githubUsername}`)}" target="_blank" rel="noopener noreferrer" class="inline-link" translate="no">@${escapeHtml(profile.githubUsername)}</a> across multimodal AI, Cantonese NLP, and web data scraping.
+              Repositories from <a href="${safeHref(`https://github.com/${profile.githubUsername}`)}" target="_blank" rel="noopener noreferrer" class="inline-link" translate="no">@${escapeHtml(profile.githubUsername)}</a> across multimodal AI, Cantonese NLP, web data scraping, and interactive web apps.
             </p>
           </div>
           <span class="status-pill" id="github-sync-badge" aria-live="polite" hidden>Live GitHub stats synced</span>
@@ -126,8 +130,15 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
     gridRegion.innerHTML = `
       <section class="projects-grid" aria-label="Project list">
         ${filtered
-          .map(
-            (project) => `
+          .map((project) => {
+            const externalDemo = isExternalUrl(project.demoUrl)
+              ? project.demoUrl
+              : isExternalUrl(project.demoRoute)
+                ? project.demoRoute
+                : null;
+            const internalDemo = !externalDemo && project.demoRoute ? project.demoRoute : null;
+
+            return `
           <article class="project-card">
             <div class="project-card__top">
               <span class="category-label">${escapeHtml(project.category)}</span>
@@ -175,28 +186,28 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
                 <span>GitHub Repo</span>
               </a>
               ${
-                project.demoRoute
+                internalDemo
                   ? `<a
-                      href="${safeHref(project.demoRoute)}"
-                      aria-label="Open interactive 3D demo for ${escapeHtml(project.name)}"
+                      href="${safeHref(internalDemo)}"
+                      aria-label="${project.has3dDemo ? 'Open interactive 3D demo' : 'Open demo'} for ${escapeHtml(project.name)}"
                       class="btn btn--primary btn--sm"
                     >
-                      ${icons.cube}
-                      <span>3D Demo</span>
+                      ${project.has3dDemo ? icons.cube : icons.external}
+                      <span>${project.has3dDemo ? '3D Demo' : 'Demo'}</span>
                     </a>`
                   : ''
               }
               ${
-                project.demoUrl
+                externalDemo
                   ? `<a
-                      href="${safeHref(project.demoUrl)}"
+                      href="${safeHref(externalDemo)}"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Demo for ${escapeHtml(project.name)}"
-                      class="btn btn--ghost btn--sm"
+                      aria-label="Live demo for ${escapeHtml(project.name)}"
+                      class="btn btn--primary btn--sm"
                     >
                       ${icons.external}
-                      <span>Demo</span>
+                      <span>Live Demo</span>
                     </a>`
                   : ''
               }
@@ -213,8 +224,8 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
                   : ''
               }
             </div>
-          </article>`
-          )
+          </article>`;
+          })
           .join('')}
       </section>
     `;

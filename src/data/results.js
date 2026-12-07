@@ -68,4 +68,27 @@ export const results = [
       'Add your firmware control loop snippet or timing measurements in src/data/results.js.',
     repoUrl: 'https://github.com/Nathan00yiu',
   },
+  {
+    id: 'runlog-app',
+    title: 'RunLog — Interactive Running Tracker & Route Planner',
+    category: 'Web Apps',
+    date: 'JavaScript · Leaflet · Google Drive API',
+    summary:
+      'Modular client-side running log and route builder with CARTO basemaps, training metrics, local storage persistence, and Google Drive appDataFolder sync.',
+    problem:
+      'Build a fast, zero-backend running tracker and route planner that works smoothly in the browser while keeping run history and routes synced across devices via Google Drive.',
+    findings: [
+      'Structured the application into modular UI views and service layers for map routing, run history, saved routes, and settings.',
+      'Integrated CARTO basemap styles and Leaflet map interactions for route planning and pace/weekly goal tracking.',
+      'Implemented localStorage persistence alongside Google OAuth and Drive appDataFolder backup/restore sync, deployed statically on GitHub Pages.',
+    ],
+    specs: [
+      { label: 'Core Stack', value: 'HTML, CSS, JavaScript, Leaflet, CARTO Basemaps' },
+      { label: 'Cloud & Storage', value: 'localStorage & Google Drive API (appDataFolder)' },
+      { label: 'Deployment Target', value: 'GitHub Pages static hosting' },
+    ],
+    codeNote:
+      'Update notes or highlight specific routing/sync details from Nathan00yiu/Runlog_app in src/data/results.js.',
+    repoUrl: 'https://github.com/Nathan00yiu/Runlog_app',
+  },
 ];
