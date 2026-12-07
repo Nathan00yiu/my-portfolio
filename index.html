@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Personal developer portfolio featuring Resume/About, GitHub Projects, and Code/Results."
+    />
+    <meta name="theme-color" content="#F6F7F5" />
+    <title>Portfolio — Resume, Projects &amp; Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="./src/styles/global.css" />
+  </head>
+  <body>
+    <a href="#app" class="skip-link no-print">Skip to main content</a>
+    <div class="app-shell">
+      <header class="site-header no-print">
+        <div class="container header-inner">
+          <a href="#/" class="brand" id="brand-link" translate="no">
+            <span class="brand-mark" id="brand-mark">NL</span>
+            <span class="brand-name" id="brand-name">Nathan Lam</span>
+          </a>
+
+          <nav class="nav-desktop" aria-label="Primary navigation">
+            <a href="#/" class="nav-link" data-route="/">Resume / About</a>
+            <a href="#/projects" class="nav-link" data-route="/projects">GitHub Projects</a>
+            <a href="#/results" class="nav-link" data-route="/results">Code / Results</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              class="icon-button"
+              id="theme-toggle"
+              aria-label="Toggle color theme"
+              title="Toggle color theme"
+            ></button>
+
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menu-toggle"
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+
+        <nav id="mobile-nav" class="nav-mobile container" hidden aria-label="Mobile navigation">
+          <a href="#/" class="nav-link" data-route="/">Resume / About</a>
+          <a href="#/projects" class="nav-link" data-route="/projects">GitHub Projects</a>
+          <a href="#/results" class="nav-link" data-route="/results">Code / Results</a>
+        </nav>
+      </header>
+
+      <main class="main-content container" id="app" tabindex="-1"></main>
+
+      <div class="sr-only" id="route-announcer" aria-live="polite" aria-atomic="true"></div>
+
+      <footer class="site-footer no-print">
+        <div class="container footer-inner">
+          <span id="footer-identity"></span>
+          <div class="footer-links" id="footer-links"></div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
