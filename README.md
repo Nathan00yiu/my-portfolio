@@ -26,4 +26,4 @@ Edit the data modules in `src/data/`:
 
 ## Deploying
 
-Because there is no build step, you can deploy this repository directly to **GitHub Pages**, **Cloudflare Pages**, or **Netlify** as-is.
+https://nathan00yiu.github.io/my-portfolio/
