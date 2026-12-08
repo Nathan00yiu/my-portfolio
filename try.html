@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kowloon Craft Studio — Product &amp; Interface Design</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       Palette:
+       - Ground / Surface: #FAF8F5 (Warm Stone)
+       - Primary Ink:       #141413 (Deep Carbon)
+       - Accent:            #C84B31 (Terracotta)
+       ========================================================================== */
+    :root {
+      --bg: #FAF8F5;
+      --surface: #F2EFE9;
+      --ink: #141413;
+      --muted: #57554F;
+      --border: #DFDBD2;
+      --accent: #C84B31;
+      --accent-hover: #A93B24;
+      --on-accent: #FAF8F5;
+
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --container-max: 1120px;
+      --radius: 6px;
+      --transition: 180ms ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT & TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 5vw, 48px);
+    }
+
+    .section {
+      padding-block: clamp(64px, 9vw, 112px);
+      border-top: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-header {
+      max-width: 620px;
+      margin-bottom: clamp(36px, 5vw, 56px);
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      padding: 16px 20px 24px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 0;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      font-size: 1rem;
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle, .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-block: clamp(64px, 10vw, 128px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(32px, 5vw, 56px);
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 6vw, 4.25rem);
+      line-height: 1.06;
+      max-width: 16ch;
+    }
+
+    .hero-copy {
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 50ch;
+      margin: 24px 0 32px;
+    }
+
+    .hero-aside {
+      border-left: 2px solid var(--accent);
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 34ch;
+    }
+
+    .hero-aside strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.5fr 0.8fr;
+      }
+    }
+
+    /* ==========================================================================
+       5. SERVICES / FEATURES (3 CONCISE CARDS)
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 3.5vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       6. SOCIAL PROOF (METRICS & TESTIMONIALS)
+       ========================================================================== */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .metric-label {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .quote-card {
+      margin: 0;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--bg);
+    }
+
+    .quote-card blockquote {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .quote-card figcaption {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .quote-card figcaption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .logo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 28px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .logo-pill {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+
+    @media (min-width: 768px) {
+      .quotes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       7. ABOUT & CONTACT
+       ========================================================================== */
+    .about-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(36px, 6vw, 72px);
+    }
+
+    .about-block p {
+      color: var(--muted);
+      margin: 0 0 16px;
+      max-width: 54ch;
+    }
+
+    .contact-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 36px);
+    }
+
+    .contact-panel h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-panel p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-meta {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 860px) {
+      .about-contact-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: start;
+      }
+    }
+
+    /* ==========================================================================
+       8. FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Kowloon Craft<span>.</span></a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#proof">Proof</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Toggle navigation menu"
+      >
+        ☰
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#services">Services</a>
+      <a href="#proof">Proof</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Product &amp; Interface Studio</p>
+          <h1>Sharp web products for teams shipping fast.</h1>
+          <p class="hero-copy">
+            We help seed-to-Series-B software teams and independent founders turn complex workflows
+            into fast, focused interfaces—cutting handoff friction so launches stay on schedule.
+          </p>
+          <a href="#contact" class="btn btn-primary">Book a 20-minute intro</a>
+        </div>
+
+        <aside class="hero-aside" aria-label="Studio focus">
+          <strong>Built for clarity, not bloat</strong>
+          Zero heavy frameworks, clean semantic markup, and responsive layouts tested across
+          desktop and mobile viewports.
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services / Features -->
+    <section id="services" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">What We Do</p>
+          <h2>Three focused ways we move your product forward.</h2>
+        </header>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div>
+              <span class="card-num">01</span>
+              <h3>High-Conversion Landing Pages</h3>
+            </div>
+            <p>
+              Clear positioning, scannable hierarchy, and lightweight front-end code built to
+              communicate value in seconds and convert visitors without slow page loads.
+            </p>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">02</span>
+              <h3>Design Systems &amp; UI Kits</h3>
+            </div>
+            <p>
+              Accessible components, tokenised spacing and color scales, and documented patterns
+              that keep product squads consistent as your codebase grows.
+            </p>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-num">03</span>
+              <h3>Interactive Prototypes</h3>
+            </div>
+            <p>
+              Clickable browser prototypes wired with realistic states so stakeholders and users can
+              test key flows before engineering commits sprint capacity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="proof" class="section">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Selected Outcomes</p>
+          <h2>Practical design measured in shipped work.</h2>
+        </header>
+
+        <div class="metrics-row">
+          <div>
+            <div class="metric-value">2.4x</div>
+            <div class="metric-label">Avg. demo request lift post-redesign (placeholder)</div>
+          </div>
+          <div>
+            <div class="metric-value">&lt; 1.0s</div>
+            <div class="metric-label">Target first contentful paint on mobile</div>
+          </div>
+          <div>
+            <div class="metric-value">18+</div>
+            <div class="metric-label">Product launches &amp; UI sprints delivered</div>
+          </div>
+        </div>
+
+        <div class="quotes-grid">
+          <figure class="quote-card">
+            <blockquote>
+              “They stripped away three months of visual clutter in two weeks and gave our engineers
+              markup they could ship almost untouched.”
+            </blockquote>
+            <figcaption><strong>Hannah Ng</strong> — Head of Product, HarbourLedger (Sample)</figcaption>
+          </figure>
+
+          <figure class="quote-card">
+            <blockquote>
+              “Every screen had a clear job. Our onboarding completion rate climbed right after the
+              new flow went live.”
+            </blockquote>
+            <figcaption><strong>David Chow</strong> — Co-founder, MetricRelay (Sample)</figcaption>
+          </figure>
+        </div>
+
+        <div class="logo-strip" aria-label="Sample client logos">
+          <span>Trusted by teams like:</span>
+          <span class="logo-pill">HARBOURLEDGER</span>
+          <span class="logo-pill">METRICRELAY</span>
+          <span class="logo-pill">NORTHSTAR OPS</span>
+          <span class="logo-pill">CLEARPATH AI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section id="about" class="section">
+      <div class="container about-contact-grid">
+        <div class="about-block">
+          <p class="eyebrow">About the Studio</p>
+          <h2>Small by design, senior on every detail.</h2>
+          <p>
+            Kowloon Craft Studio started with a straightforward belief: software feels better when
+            the people designing it understand how browsers actually render layout, typography, and
+            state.
+          </p>
+          <p>
+            Instead of passing static mockups over a wall, we work directly with founders and
+            product leads—shaping copy, structure, and front-end code together so nothing gets lost
+            in translation.
+          </p>
+        </div>
+
+        <aside id="contact" class="contact-panel" aria-labelledby="contactHeading">
+          <h3 id="contactHeading">Start a conversation</h3>
+          <p>
+            Share a link, a rough brief, or a launch date. Direct replies within one business day—no
+            forms or backend required.
+          </p>
+
+          <div class="contact-actions">
+            <a
+              href="mailto:hello@kowlooncraft.example?subject=Project%20Inquiry"
+              class="btn btn-primary"
+            >
+              Email hello@kowlooncraft.example
+            </a>
+            <a
+              href="https://wa.me/8525550194?text=Hi%20Kowloon%20Craft%20Studio%2C%20I%27d%20like%20to%20chat%20about%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              Message on WhatsApp
+            </a>
+            <a href="tel:+8525550194" class="btn btn-secondary">
+              Call +852 5550 0194
+            </a>
+          </div>
+
+          <div class="contact-meta">
+            Hong Kong (HKT, UTC+8) · Remote-friendly worldwide
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Kowloon Craft Studio. All rights reserved.</span>
+      <span>Replace placeholder copy, email, and WhatsApp number before publishing.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById("menuToggle");
+      const drawer = document.getElementById("mobileDrawer");
+      const yearEl = document.getElementById("year");
+
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());

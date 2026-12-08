@@ -1,4 +1,4 @@
-# Portfolio (Zero-Build Web App)
+# Portfolio 
 
 A clean, dependency-free HTML + CSS + ES Modules portfolio with no Node.js or build step required. Organized into three routes:
 
@@ -6,7 +6,7 @@ A clean, dependency-free HTML + CSS + ES Modules portfolio with no Node.js or bu
 - **GitHub Projects** (`#/projects`) — Filterable and searchable repository showcase with optional live GitHub API hydration.
 - **Code / Results** (`#/results`) — Technical experiments, benchmarks, quantitative comparisons, copyable code snippets, and output logs.
 
-## Running Locally (No Node.js Required)
+## Running Locally 
 
 Serve the directory with Python's built-in HTTP server:
 

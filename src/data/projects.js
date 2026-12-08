@@ -58,4 +58,19 @@ export const projects = [
     repoUrl: 'https://github.com/Nathan00yiu/Runlog_app',
     demoRoute: 'https://nathan00yiu.github.io/Runlog_app/',
   },
+  {
+    id: 'fretboard-studio',
+    repoName: 'guitar-chord-trainer',
+    name: 'Fretboard Studio',
+    tagline: 'Organized guitar chord trainer with SVG fretboard, Web Audio & metronome',
+    description:
+      'Modular zero-build front-end web app for practicing guitar chords, finger placement steps, string plucks and strums via Web Audio API, and tempo-based chord-switching timing.',
+    category: 'Web Apps',
+    language: 'JavaScript',
+    stars: null,
+    forks: null,
+    tags: ['JavaScript', 'ES Modules', 'Web Audio API', 'SVG', 'Responsive UI'],
+    repoUrl: 'https://github.com/Nathan00yiu/guitar-chord-trainer',
+    resultId: 'fretboard-studio',
+  },
 ];

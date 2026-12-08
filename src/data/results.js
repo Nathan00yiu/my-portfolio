@@ -91,4 +91,27 @@ export const results = [
       'Update notes or highlight specific routing/sync details from Nathan00yiu/Runlog_app in src/data/results.js.',
     repoUrl: 'https://github.com/Nathan00yiu/Runlog_app',
   },
+  {
+    id: 'fretboard-studio',
+    title: 'Fretboard Studio — Organized Guitar Chord Trainer',
+    category: 'Web Apps',
+    date: 'JavaScript · Web Audio API · SVG',
+    summary:
+      'Modular front-end web application for learning guitar chords, finger placement steps, string sound playback, and tempo-based chord-switching practice.',
+    problem:
+      'Keep chord learning, visual finger positioning, audio feedback, and timing drills organized in a clean, build-free browser app with clear separation across UI, audio, and practice state.',
+    findings: [
+      'Structured chord definitions, fingerings, steps, and media references in a dedicated data module (data/chords.js).',
+      'Built an interactive SVG fretboard renderer (js/fretboard.js) paired with Web Audio API string plucks, strums, and metronome clicks (js/audio.js).',
+      'Separated tempo-driven chord-switching practice timing (js/trainer.js) from central state and DOM event wiring (js/app.js) with zero build step required.',
+    ],
+    specs: [
+      { label: 'Architecture', value: 'Zero-build HTML, CSS & ES Modules (js/app.js)' },
+      { label: 'Audio & Visuals', value: 'Web Audio API plucks/strums/metronome & interactive SVG fretboard' },
+      { label: 'Data & Drills', value: 'Structured chord/fingering module & tempo chord-switching loop' },
+    ],
+    codeNote:
+      'Update repoUrl or add specific chord sets, tempo presets, or practice notes in src/data/results.js.',
+    repoUrl: 'https://github.com/Nathan00yiu/guitar-chord-trainer',
+  },
 ];
