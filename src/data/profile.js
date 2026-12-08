@@ -3,11 +3,11 @@ export const profile = {
   initials: 'NL',
   title: 'AI Engineer',
   location: 'Hong Kong',
-  availability: 'Class of 2026 · Data Science & AI',
+  availability: 'Research Assistant · Data Science & AI',
   githubUsername: 'Nathan00yiu',
   bio: [
-    'Data Science & AI graduate (Hong Kong Metropolitan University, Class of 2026) and AI Engineer specializing in deep neural networks, multimodal transformer architectures, computer vision, and model deployment.',
-    'Proven ability to implement PyTorch training pipelines, optimize vision-language fusion models (CLIP, DINOv2), containerize applications with Docker, and deploy interactive tools via Hugging Face.',
+    'Data Science & AI graduate (Hong Kong Metropolitan University) and Research Assistant building practical machine learning workflows, multimodal vision models, and clean web applications.',
+    'Experienced in PyTorch training and evaluation pipelines, vision-language fusion models (CLIP, DINOv2), Docker containerization, and zero-build front-end engineering.',
   ],
   socials: [
     {
@@ -24,6 +24,19 @@ export const profile = {
       label: '+852 9060 9770',
       href: 'tel:+85290609770',
       kind: 'phone',
+    },
+  ],
+  experience: [
+    {
+      id: 'exp-hkmu-ra',
+      role: 'Research Assistant',
+      organization: 'Hong Kong Metropolitan University',
+      period: '2026 – Present',
+      highlights: [
+        'Conducted research support, data preprocessing, and model/experiment evaluation for data science and AI projects.',
+        'Developed and maintained clean scripts, evaluation workflows, and technical documentation.',
+      ],
+      tags: ['Research Assistant', 'Python', 'Data Science', 'AI'],
     },
   ],
   technicalProjects: [
@@ -63,7 +76,7 @@ export const profile = {
       id: 'edu-hkmu',
       degree: 'Bachelor of Science (Hons) in Data Science and Artificial Intelligence',
       institution: 'Hong Kong Metropolitan University',
-      period: 'Graduation: 2026',
+      period: 'Completed',
     },
     {
       id: 'edu-polyu',
@@ -73,62 +86,62 @@ export const profile = {
     },
   ],
   skills: [
-  {
-    category: 'Deep Learning & Vision Models',
-    items: [
-      'Transformer Models (ViT-B/16)',
-      'Multimodal Vision-Language Fusion',
-      'CLIP (OpenCLIP)',
-      'DINOv2',
-      'Zero-Shot Classification',
-      'Transfer Learning',
-    ],
-  },
-  {
-    category: 'Frameworks & Libraries',
-    items: [
-      'PyTorch',
-      'CUDA',
-      'Hugging Face Tools / Spaces',
-      'OpenCV',
-      'Scikit-learn',
-      'NumPy',
-      'Pandas',
-      'Leaflet.js',
-      'Tailwind CSS',
-    ],
-  },
-  {
-    category: 'Web & Cloud Integration',
-    items: [
-      'JavaScript (ES6+)',
-      'HTML5 & CSS3',
-      'Google OAuth 2.0',
-      'Google Drive API (appDataFolder)',
-      'CARTO Basemaps API',
-      'Browser localStorage & State Management',
-      'GitHub Pages Deployment',
-    ],
-  },
-  {
-    category: 'DevOps, Tools & Architecture',
-    items: [
-      'Docker',
-      'CI/CD',
-      'Git / GitHub',
-      'REST APIs',
-      'Unit Testing',
-      'Python',
-      'C/C++',
-      'Modular Frontend Architecture',
-      'Agile/Scrum Workflows',
-    ],
-  },
-  {
-    category: 'Hardware Systems',
-    items: ['Microcontrollers', 'AVR Arduino', 'Sensor Feedback Integration'],
-  },
-],
+    {
+      category: 'Deep Learning & Vision Models',
+      items: [
+        'Transformer Models (ViT-B/16)',
+        'Multimodal Vision-Language Fusion',
+        'CLIP (OpenCLIP)',
+        'DINOv2',
+        'Zero-Shot Classification',
+        'Transfer Learning',
+      ],
+    },
+    {
+      category: 'Frameworks & Libraries',
+      items: [
+        'PyTorch',
+        'CUDA',
+        'Hugging Face Tools / Spaces',
+        'OpenCV',
+        'Scikit-learn',
+        'NumPy',
+        'Pandas',
+        'Leaflet.js',
+        'Tailwind CSS',
+      ],
+    },
+    {
+      category: 'Web & Cloud Integration',
+      items: [
+        'JavaScript (ES6+)',
+        'HTML5 & CSS3',
+        'Google OAuth 2.0',
+        'Google Drive API (appDataFolder)',
+        'CARTO Basemaps API',
+        'Browser localStorage & State Management',
+        'GitHub Pages Deployment',
+      ],
+    },
+    {
+      category: 'DevOps, Tools & Architecture',
+      items: [
+        'Docker',
+        'CI/CD',
+        'Git / GitHub',
+        'REST APIs',
+        'Unit Testing',
+        'Python',
+        'C/C++',
+        'Modular Frontend Architecture',
+        'Agile/Scrum Workflows',
+      ],
+    },
+    {
+      category: 'Hardware Systems',
+      items: ['Microcontrollers', 'AVR Arduino', 'Sensor Feedback Integration'],
+    },
+  ],
   languages: [
     { name: 'English', level: 'Professional' },
     { name: 'Cantonese', level: 'Native' },
