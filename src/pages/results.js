@@ -1,6 +1,7 @@
 import { results } from '../data/results.js';
 import { copyText, escapeHtml, safeHref } from '../utils/dom.js';
 import { icons } from '../utils/icons.js';
+import { getCategoryIcon, renderProjectPipeline } from '../utils/visuals.js';
 
 const CATEGORIES = [
   'All',
@@ -50,6 +51,7 @@ export function renderResultsPage(container, queryParams = new URLSearchParams()
     <div class="page-stack">
       <section class="page-intro">
         <div>
+          <span class="section-eyebrow">Technical Documentation</span>
           <h1 class="page-title">Code / Results</h1>
           <p class="page-lead">
             Project architectures, evaluation scopes, and technical highlights across vision-language models, web applications, and embedded systems.
@@ -233,12 +235,21 @@ export function renderResultsPage(container, queryParams = new URLSearchParams()
         <article class="result-detail">
           <header class="result-detail__header">
             <div class="result-detail__meta">
-              <span class="category-label">${escapeHtml(activeEntry.category)}</span>
+              <span class="category-label">${getCategoryIcon(activeEntry.category)}<span>${escapeHtml(activeEntry.category)}</span></span>
               <span class="period-badge">${escapeHtml(activeEntry.date)}</span>
             </div>
             <h2 class="result-detail__title">${escapeHtml(activeEntry.title)}</h2>
             <p class="result-detail__summary">${escapeHtml(activeEntry.summary)}</p>
           </header>
+
+          ${
+            renderProjectPipeline(activeEntry.id, false)
+              ? `<section class="result-section">
+                  <h3 class="result-section__heading">System Workflow</h3>
+                  ${renderProjectPipeline(activeEntry.id, false)}
+                </section>`
+              : ''
+          }
 
           <section class="result-section">
             <h3 class="result-section__heading">Objective &amp; Highlights</h3>

@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal developer portfolio featuring Resume/About, GitHub Projects, and Code/Results."
+      content="Nathan Lam — AI Engineer & Research Assistant. Official portfolio featuring technical architecture, GitHub repositories, and benchmark results."
     />
-    <meta name="theme-color" content="#FAF8F5" />
-    <title>Portfolio — Resume, Projects &amp; Results</title>
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>Nathan Lam — AI Engineering &amp; Research Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./src/styles/global.css" />
   </head>
   <body>
@@ -28,6 +34,9 @@
           </nav>
 
           <div class="header-actions">
+            <a href="mailto:lamnathan645321@gmail.com" class="btn btn--primary btn--sm header-cta">
+              Contact
+            </a>
             <button
               type="button"
               class="icon-button"
@@ -61,8 +70,33 @@
 
       <footer class="site-footer no-print">
         <div class="container footer-inner">
-          <span id="footer-identity"></span>
-          <div class="footer-links" id="footer-links"></div>
+          <div class="footer-brand">
+            <div class="footer-brand__head">
+              <span class="brand-mark brand-mark--sm" id="footer-mark">NL</span>
+              <span class="footer-brand__name" id="footer-identity"></span>
+            </div>
+            <p class="footer-brand__tagline">
+              Multimodal vision-language systems, reproducible ML evaluation pipelines, and modular web engineering.
+            </p>
+          </div>
+          <div class="footer-columns">
+            <div class="footer-col">
+              <h2 class="footer-col__title">Navigation</h2>
+              <div class="footer-links">
+                <a href="#/">Resume / About</a>
+                <a href="#/projects">GitHub Projects</a>
+                <a href="#/results">Code / Results</a>
+              </div>
+            </div>
+            <div class="footer-col">
+              <h2 class="footer-col__title">Connect</h2>
+              <div class="footer-links" id="footer-links"></div>
+            </div>
+          </div>
+        </div>
+        <div class="container footer-bottom">
+          <span id="footer-copyright"></span>
+          <span class="footer-location" id="footer-location"></span>
         </div>
       </footer>
     </div>

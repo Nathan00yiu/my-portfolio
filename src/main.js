@@ -7,8 +7,8 @@ import { icons } from './utils/icons.js';
 
 const THEME_STORAGE_KEY = 'portfolio-theme';
 const THEME_COLORS = {
-  light: '#F6F7F5',
-  dark: '#0E1312',
+  light: '#FFFFFF',
+  dark: '#090D16',
 };
 
 function getInitialTheme() {
@@ -35,8 +35,18 @@ function initChrome() {
   document.title = `${profile.name} — Resume`;
   document.getElementById('brand-mark').textContent = profile.initials;
   document.getElementById('brand-name').textContent = profile.name;
+  const footerMark = document.getElementById('footer-mark');
+  if (footerMark) footerMark.textContent = profile.initials;
   document.getElementById('footer-identity').textContent =
-    `${profile.name} · ${profile.location}`;
+    `${profile.name} · ${profile.title}`;
+  const footerCopyright = document.getElementById('footer-copyright');
+  if (footerCopyright) {
+    footerCopyright.textContent = `© ${new Date().getFullYear()} ${profile.name}. All rights reserved.`;
+  }
+  const footerLocation = document.getElementById('footer-location');
+  if (footerLocation) {
+    footerLocation.textContent = `${profile.location} · ${profile.availability}`;
+  }
 
   document.getElementById('footer-links').innerHTML = profile.socials
     .map((social) => {

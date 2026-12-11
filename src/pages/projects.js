@@ -1,8 +1,10 @@
 import { profile } from '../data/profile.js';
 import { projects as curatedProjects } from '../data/projects.js';
+import { initPageAnimations } from '../utils/animate.js';
 import { escapeHtml, safeHref } from '../utils/dom.js';
 import { syncGitHubProjects } from '../utils/github.js';
 import { icons } from '../utils/icons.js';
+import { getCategoryIcon, renderProjectPipeline } from '../utils/visuals.js';
 
 const CATEGORIES = ['All', 'AI & Vision', 'NLP / Text', 'Data & Scraping', 'Web Apps'];
 
@@ -30,12 +32,13 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
       <section class="page-intro">
         <div class="page-intro__row">
           <div>
+            <span class="section-eyebrow">Open-Source Engineering</span>
             <h1 class="page-title">GitHub Projects</h1>
             <p class="page-lead">
               Repositories from <a href="${safeHref(`https://github.com/${profile.githubUsername}`)}" target="_blank" rel="noopener noreferrer" class="inline-link" translate="no">@${escapeHtml(profile.githubUsername)}</a> across multimodal AI, Cantonese NLP, web data scraping, and interactive web apps.
             </p>
           </div>
-          <span class="status-pill" id="github-sync-badge" aria-live="polite" hidden>Live GitHub stats synced</span>
+          <span class="status-pill" id="github-sync-badge" aria-live="polite" hidden><span class="status-dot" aria-hidden="true"></span>Live GitHub stats synced</span>
         </div>
 
         <div class="filter-bar">
@@ -139,9 +142,9 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
             const internalDemo = !externalDemo && project.demoRoute ? project.demoRoute : null;
 
             return `
-          <article class="project-card">
+          <article class="project-card reveal">
             <div class="project-card__top">
-              <span class="category-label">${escapeHtml(project.category)}</span>
+              <span class="category-label">${getCategoryIcon(project.category)}<span>${escapeHtml(project.category)}</span></span>
               <div class="repo-stats" aria-label="Repository statistics">
                 <span class="stat-item" title="Language" translate="no">
                   <span class="lang-dot" aria-hidden="true"></span>
@@ -169,6 +172,7 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
             <h2 class="project-card__title" translate="no">${escapeHtml(project.name)}</h2>
             <p class="project-card__tagline">${escapeHtml(project.tagline)}</p>
             <p class="project-card__desc">${escapeHtml(project.description)}</p>
+            ${renderProjectPipeline(project.id)}
 
             <div class="tag-list">
               ${project.tags.map((tag) => `<span class="tag" translate="no">${escapeHtml(tag)}</span>`).join('')}
@@ -229,6 +233,8 @@ export function renderProjectsPage(container, queryParams = new URLSearchParams(
           .join('')}
       </section>
     `;
+
+    initPageAnimations(gridRegion);
   }
 
   pillsEl.addEventListener('click', (event) => {

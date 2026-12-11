@@ -112,6 +112,6 @@ export const results = [
     ],
     codeNote:
       'Update repoUrl or add specific chord sets, tempo presets, or practice notes in src/data/results.js.',
-    repoUrl: 'https://github.com/Nathan00yiu/guitar-chord-trainer',
+    repoUrl: 'https://github.com/Nathan00yiu/guitar-chord-trainer_v1',
   },
 ];
