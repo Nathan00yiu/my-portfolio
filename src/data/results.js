@@ -113,5 +113,29 @@ export const results = [
     codeNote:
       'Update repoUrl or add specific chord sets, tempo presets, or practice notes in src/data/results.js.',
     repoUrl: 'https://github.com/Nathan00yiu/guitar-chord-trainer_v1',
+    demoRoute: 'https://nathan00yiu.github.io/guitar-chord-trainer_v1/',
+  },
+  {
+    id: 'ledgerflow',
+    title: 'LedgerFlow — Modular Income & Expense Tracker (PWA)',
+    category: 'Web Apps',
+    date: 'JavaScript · Chart.js · PWA',
+    summary:
+      'Zero-build personal finance web app with time-range cashflow analysis, unified Record view, JSON/CSV data portability, and offline PWA support.',
+    problem:
+      'Deliver fast, responsive income and expense tracking with flexible time-range analytics and full data ownership in a zero-build browser application.',
+    findings: [
+      'Separated domain logic (js/services/financeEngine.js) and monthly persistence (js/services/storageService.js) from Chart.js visualizations (js/ui/chartManager.js) and DOM controllers (js/ui/uiController.js).',
+      'Implemented multi-range financial analysis (This Week, This Month, Last 3/6 Months, Last Year, Total, and Custom Range) alongside a unified Record view with month, type, category, and search filters.',
+      'Added multi-currency display, JSON/CSV export and JSON import portability, and Progressive Web App support via manifest.json and sw.js, deployed on GitHub Pages.',
+    ],
+    specs: [
+      { label: 'Architecture', value: 'Zero-build HTML, CSS & ES Modules (js/app.js)' },
+      { label: 'Analytics & UI', value: 'Chart.js 4.4 cashflow charts & dark/light theme' },
+      { label: 'Storage & PWA', value: 'Monthly localStorage, JSON/CSV export & Service Worker (sw.js)' },
+    ],
+    codeNote:
+      'Live deployment available at https://nathan00yiu.github.io/ledgerflowv2/.',
+    repoUrl: 'https://github.com/Nathan00yiu/ledgerflowv2',
   },
 ];

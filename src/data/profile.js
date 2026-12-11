@@ -35,6 +35,8 @@ export const profile = {
       highlights: [
         'Conducted research support, data preprocessing, and model/experiment evaluation for data science and AI projects.',
         'Developed and maintained clean scripts, evaluation workflows, and technical documentation.',
+        'Collaborated with faculty and peers to implement machine learning pipelines and analyze results for research publications.',
+        'Maintained HKMU website using WordPress, HTML, CSS, and JavaScript for content updates and feature enhancements.',
       ],
       tags: ['Research Assistant', 'Python', 'Data Science', 'AI'],
     },

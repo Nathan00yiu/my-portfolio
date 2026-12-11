@@ -42,6 +42,14 @@ const PIPELINE_MAP = {
       { label: 'Audio', value: 'Pluck & Beat', icon: 'chart' },
     ],
   },
+  'ledgerflow': {
+    summary: 'Tracks income & expenses with time-range charts and PWA sync',
+    steps: [
+      { label: 'Record', value: 'Income / Expense', icon: 'database' },
+      { label: 'Analyze', value: 'Finance Engine', icon: 'chart' },
+      { label: 'Install', value: 'PWA + JSON/CSV', icon: 'cloud' },
+    ],
+  },
   'caltech-101-transfer': {
     summary: 'Compares zero-shot vs fine-tuned ViT-B/16 across 101 classes',
     steps: [
