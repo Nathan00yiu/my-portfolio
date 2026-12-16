@@ -23,7 +23,9 @@ export async function syncGitHubProjects(username, baseProjects, signal) {
         stars: match.stargazers_count,
         forks: match.forks_count,
         language: match.language || project.language,
-        description: match.description || project.description,
+        description: project.preserveDescription
+          ? project.description
+          : match.description || project.description,
         repoUrl: match.html_url,
       };
     });
