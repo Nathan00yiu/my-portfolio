@@ -995,6 +995,18 @@ h1, h2, h3, h4,
   gap: 10px;
 }
 
+.project-card__labels,
+.project-card__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-card__featured {
+  background-color: var(--emerald-soft);
+  color: var(--emerald);
+}
+
 .repo-stats {
   display: flex;
   flex-wrap: wrap;
@@ -1032,6 +1044,15 @@ h1, h2, h3, h4,
 
 .project-card__desc {
   font-size: 0.92rem;
+}
+
+.project-card__highlights {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .project-card__actions {
